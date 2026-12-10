@@ -16,14 +16,18 @@ tested against the objective values of the original notebooks.
 | Model | Book chapter | Type | Original notebooks |
 |---|---|---|---|
 | [absolute_value](models/absolute_value) | 2 Modeling: modeling tricks | LP | `absolute_value_gurobi.ipynb`, `absolute_value_pulp.ipynb` |
+| [assignment_problem](models/assignment_problem) | 2 Modeling: assignment problem | MIP | `assignment_problem_gurobi.ipynb`, `assignment_problem_pulp.ipynb` |
 | [bakery_production](models/bakery_production) | 2 Modeling: examples | MIP | `bakery_production_gurobi.ipynb`, `bakery_production_pulp.ipynb` |
 | [diet_problem](models/diet_problem) | 2 Modeling: futuristic diet | MIP | `diet_problem_gurobi.ipynb`, `diet_problem_pulp.ipynb` |
 | [diet_problem_next](models/diet_problem_next) | 2 Modeling: futuristic diet, single tablet | LP | `diet_problem_next_gurobi.ipynb`, `diet_problem_next_pulp.ipynb` |
 | [knapsack](models/knapsack) | 11 IP formulations: knapsack problem | MIP | `knapsack_gurobi.ipynb`, `knapsack_pulp.ipynb` |
 | [knapsack_capital_allocation](models/knapsack_capital_allocation) | 2 Modeling: capital investment | MIP | `knapsack-capital-allocation-gurobi.ipynb`, `knapsack-capital-allocation-pulp.ipynb` |
 | [knapsack_three_two_one](models/knapsack_three_two_one) | 2 Modeling: knapsack problem | MIP | `knapsack-three-two-one-gurobi.ipynb`, `knapsack-three-two-one-pulp.ipynb` |
+| [machine_assignment](models/machine_assignment) | 2 Modeling: assignment problem | MIP | `machine_assignment_gurobi.ipynb`, `machine_assignment_pulp.ipynb` |
 | [min_coins](models/min_coins) | 11 IP formulations: knapsack problem | MIP | `min_coins_gurobi.ipynb`, `min_coins_pulp.ipynb` |
+| [multi_period_investment](models/multi_period_investment) | 2 Modeling: multi-period capital investment | MIP | `multi_period_investment_gurobi.ipynb`, `multi_period_investment_pulp.ipynb` |
 | [production_planning](models/production_planning) | 2 Modeling: examples | LP | `production_planning_gurobi.ipynb`, `production_planning_pulp.ipynb` |
+| [school_bus](models/school_bus) | 2 Modeling: assignment problem | MIP | `school_bus_gurobi.ipynb`, `school_bus_pulp.ipynb` |
 
 Original notebooks are in
 [`optimization-examples/`](https://github.com/open-optimization/open-optimization-or-book/tree/master/Intro-Math-Programming/baseText/optimization/optimization-examples)
