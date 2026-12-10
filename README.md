@@ -1,0 +1,54 @@
+# GAMS and GAMSPy models for the Open Optimization OR book
+
+This repository translates the optimization models of Robert Hildebrand's
+open textbook *Mathematical Programming and Operations Research*
+([open-optimization-or-book](https://github.com/open-optimization/open-optimization-or-book))
+into [GAMS](https://www.gams.com) and [GAMSPy](https://gamspy.readthedocs.io).
+The book itself uses Python (PuLP, gurobipy) and Excel.
+
+Every model comes twice: as a GAMS file (`.gms`) and as a GAMSPy script
+(`.py`). Both are written in indexed form (sets, parameters, indexed
+equations), even where the book's notebooks write out each variable, and are
+tested against the objective values of the original notebooks.
+
+## Models
+
+| Model | Book chapter | Type | Original notebooks |
+|---|---|---|---|
+| [diet_problem](models/diet_problem) | 2 Modeling: futuristic diet | MIP | `diet_problem_gurobi.ipynb`, `diet_problem_pulp.ipynb` |
+
+Original notebooks are in
+[`optimization-examples/`](https://github.com/open-optimization/open-optimization-or-book/tree/master/Intro-Math-Programming/baseText/optimization/optimization-examples)
+of the book repository.
+
+## Running
+
+```
+pip install -r requirements.txt
+python models/diet_problem/diet_problem.py   # GAMSPy
+gams models/diet_problem/diet_problem.gms    # GAMS
+```
+
+`pip install gamspy` includes a GAMS system with a size-limited demo license,
+which is enough for these models.
+
+## Tests
+
+```
+pytest
+```
+
+For every model the tests solve the `.gms` and the `.py` file, check that the
+solve was successful, compare both objectives with the reference value in
+`tests/reference.json`, and check that the two agree. The `.gms` files run
+with the GAMS system in `$GAMS_SYSDIR` if set, otherwise with the one bundled
+with GAMSPy.
+
+Reference values are taken from the solver output saved in the original
+notebooks by `tools/extract_reference.py <path to book checkout>`; entries
+with `"how": "manual"` were added by hand.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The original code is © Robert Hildebrand, also
+under MIT; see [NOTICE.md](NOTICE.md).

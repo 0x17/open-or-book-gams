@@ -1,0 +1,56 @@
+{
+  "diet_problem": {
+    "objective": 5.5,
+    "how": "extracted",
+    "sources": [
+      "diet_problem_gurobi.ipynb",
+      "diet_problem_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934"
+  },
+  "diet_problem_next": {
+    "objective": 6.5,
+    "how": "extracted",
+    "sources": [
+      "diet_problem_next_gurobi.ipynb",
+      "diet_problem_next_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934"
+  },
+  "knapsack-capital-allocation": {
+    "objective": 150000.0,
+    "how": "extracted",
+    "sources": [
+      "knapsack-capital-allocation-gurobi.ipynb",
+      "knapsack-capital-allocation-pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934"
+  },
+  "knapsack-three-two-one": {
+    "objective": 56.0,
+    "how": "extracted",
+    "sources": [
+      "knapsack-three-two-one-gurobi.ipynb",
+      "knapsack-three-two-one-pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934"
+  },
+  "work_scheduling": {
+    "objective": 8.0,
+    "how": "extracted",
+    "sources": [
+      "work_scheduling_gurobi.ipynb",
+      "work_scheduling_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934"
+  },
+  "work_scheduling_extended": {
+    "objective": 37.0,
+    "how": "extracted",
+    "sources": [
+      "work_scheduling_extended_gurobi.ipynb",
+      "work_scheduling_extended_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934"
+  }
+}
