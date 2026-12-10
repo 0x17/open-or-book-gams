@@ -44,9 +44,13 @@ solve was successful, compare both objectives with the reference value in
 with the GAMS system in `$GAMS_SYSDIR` if set, otherwise with the one bundled
 with GAMSPy.
 
-Reference values are taken from the solver output saved in the original
-notebooks by `tools/extract_reference.py <path to book checkout>`; entries
-with `"how": "manual"` were added by hand.
+Reference values come from `tools/extract_reference.py --rerun <path to book
+checkout>`. It takes the objective from the solver output saved in the
+original notebooks (`"how": "extracted"`); for notebooks saved without
+output it runs the PuLP version once (`"how": "rerun"`, needs
+`pip install -r tools/requirements.txt`). Entries with `"how": "manual"` were
+added by hand. Model names use underscores where the upstream files use
+hyphens.
 
 ## License
 

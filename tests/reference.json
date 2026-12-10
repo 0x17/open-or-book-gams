@@ -1,4 +1,40 @@
 {
+  "absolute_value": {
+    "objective": 7.0,
+    "how": "rerun",
+    "sources": [
+      "absolute_value_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
+  "airline_maxflow": {
+    "objective": 9.0,
+    "how": "rerun",
+    "sources": [
+      "airline_maxflow_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
+  "assignment_problem": {
+    "objective": 98.0,
+    "how": "rerun",
+    "sources": [
+      "assignment_problem_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
+  "bakery_production": {
+    "objective": 63.5,
+    "how": "rerun",
+    "sources": [
+      "bakery_production_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
   "diet_problem": {
     "objective": 5.5,
     "how": "extracted",
@@ -17,7 +53,16 @@
     ],
     "upstream_commit": "ed86934"
   },
-  "knapsack-capital-allocation": {
+  "knapsack": {
+    "objective": 15.0,
+    "how": "rerun",
+    "sources": [
+      "knapsack_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
+  "knapsack_capital_allocation": {
     "objective": 150000.0,
     "how": "extracted",
     "sources": [
@@ -26,7 +71,7 @@
     ],
     "upstream_commit": "ed86934"
   },
-  "knapsack-three-two-one": {
+  "knapsack_three_two_one": {
     "objective": 56.0,
     "how": "extracted",
     "sources": [
@@ -34,6 +79,96 @@
       "knapsack-three-two-one-pulp.ipynb"
     ],
     "upstream_commit": "ed86934"
+  },
+  "machine_assignment": {
+    "objective": 13.0,
+    "how": "rerun",
+    "sources": [
+      "machine_assignment_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
+  "min_coins": {
+    "objective": 7.0,
+    "how": "rerun",
+    "sources": [
+      "min_coins_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
+  "multi_period_investment": {
+    "objective": 48000.0,
+    "how": "rerun",
+    "sources": [
+      "multi_period_investment_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
+  "multicommodity_flow": {
+    "objective": 45.0,
+    "how": "rerun",
+    "sources": [
+      "multicommodity_flow_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
+  "multicommodity_sourcesink": {
+    "objective": 51.0,
+    "how": "rerun",
+    "sources": [
+      "multicommodity_sourcesink_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
+  "network_flow": {
+    "objective": 180.0,
+    "how": "rerun",
+    "sources": [
+      "network_flow_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
+  "production_10period": {
+    "objective": 1240.0,
+    "how": "rerun",
+    "sources": [
+      "production_10period_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
+  "production_overtime": {
+    "objective": 1290.0,
+    "how": "rerun",
+    "sources": [
+      "production_overtime_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
+  "production_planning": {
+    "objective": 160.0,
+    "how": "rerun",
+    "sources": [
+      "production_planning_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
+  },
+  "school_bus": {
+    "objective": 325.0,
+    "how": "rerun",
+    "sources": [
+      "school_bus_pulp.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "pulp": "2.9.0"
   },
   "work_scheduling": {
     "objective": 8.0,

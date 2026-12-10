@@ -1,0 +1,1 @@
+pulp<3  # notebooks use the PuLP 2 API; PuLP 2 bundles CBC
