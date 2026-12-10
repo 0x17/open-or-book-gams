@@ -26,8 +26,12 @@ tested against the objective values of the original notebooks.
 | [machine_assignment](models/machine_assignment) | 2 Modeling: assignment problem | MIP | `machine_assignment_gurobi.ipynb`, `machine_assignment_pulp.ipynb` |
 | [min_coins](models/min_coins) | 11 IP formulations: knapsack problem | MIP | `min_coins_gurobi.ipynb`, `min_coins_pulp.ipynb` |
 | [multi_period_investment](models/multi_period_investment) | 2 Modeling: multi-period capital investment | MIP | `multi_period_investment_gurobi.ipynb`, `multi_period_investment_pulp.ipynb` |
+| [production_10period](models/production_10period) | 2 Modeling: production planning for T periods | LP | `production_10period_gurobi.ipynb`, `production_10period_pulp.ipynb` |
+| [production_overtime](models/production_overtime) | 2 Modeling: production planning with overtime | LP | `production_overtime_gurobi.ipynb`, `production_overtime_pulp.ipynb` |
 | [production_planning](models/production_planning) | 2 Modeling: examples | LP | `production_planning_gurobi.ipynb`, `production_planning_pulp.ipynb` |
 | [school_bus](models/school_bus) | 2 Modeling: assignment problem | MIP | `school_bus_gurobi.ipynb`, `school_bus_pulp.ipynb` |
+| [work_scheduling](models/work_scheduling) | 2 Modeling: work scheduling (LP Burger) | MIP | `work_scheduling_gurobi.ipynb`, `work_scheduling_pulp.ipynb` |
+| [work_scheduling_extended](models/work_scheduling_extended) | 2 Modeling: LP Burger extended | MIP | `work_scheduling_extended_gurobi.ipynb`, `work_scheduling_extended_pulp.ipynb` |
 
 Original notebooks are in
 [`optimization-examples/`](https://github.com/open-optimization/open-optimization-or-book/tree/master/Intro-Math-Programming/baseText/optimization/optimization-examples)
