@@ -34,12 +34,22 @@ tested against the objective values of the original notebooks.
 | [production_overtime](models/production_overtime) | 2 Modeling: production planning with overtime | LP | `production_overtime_gurobi.ipynb`, `production_overtime_pulp.ipynb` |
 | [production_planning](models/production_planning) | 2 Modeling: examples | LP | `production_planning_gurobi.ipynb`, `production_planning_pulp.ipynb` |
 | [school_bus](models/school_bus) | 2 Modeling: assignment problem | MIP | `school_bus_gurobi.ipynb`, `school_bus_pulp.ipynb` |
+| [tsp](models/tsp) | 14 Exponential formulations: traveling salesman problem | MIP, solve loop | `TSP-Compare Algorithms.ipynb` |
 | [work_scheduling](models/work_scheduling) | 2 Modeling: work scheduling (LP Burger) | MIP | `work_scheduling_gurobi.ipynb`, `work_scheduling_pulp.ipynb` |
 | [work_scheduling_extended](models/work_scheduling_extended) | 2 Modeling: LP Burger extended | MIP | `work_scheduling_extended_gurobi.ipynb`, `work_scheduling_extended_pulp.ipynb` |
 
 Original notebooks are in
 [`optimization-examples/`](https://github.com/open-optimization/open-optimization-or-book/tree/master/Intro-Math-Programming/baseText/optimization/optimization-examples)
-of the book repository.
+of the book repository, the TSP notebook in `instructive-code/`.
+
+The TSP replaces the notebook's Gurobi lazy-constraint callback with a loop
+that solves, adds a cut for every subtour and solves again. It uses the first
+n cities of the notebook's random instance (`models/tsp/cities_<n>.csv`,
+written by `tools/tsp_cities.py`); the default is 15 cities, the book's
+instance has 415 (`gams tsp.gms --n=415`, `main(415)`). The notebook's
+simulated-annealing comparison is not translated. `TSP-Assymetric.ipynb` is
+not translated either: despite its name it builds a symmetric model, and its
+"IP only" part requires degree 1 instead of 2.
 
 ## Running
 
@@ -50,7 +60,7 @@ gams models/diet_problem/diet_problem.gms    # GAMS
 ```
 
 `pip install gamspy` includes a GAMS system with a size-limited demo license,
-which is enough for these models.
+which is enough for these models except the 415-city TSP.
 
 ## Tests
 
@@ -62,14 +72,16 @@ For every model the tests solve the `.gms` and the `.py` file, check that the
 solve was successful, compare both objectives with the reference value in
 `tests/reference.json`, and check that the two agree. The `.gms` files run
 with the GAMS system in `$GAMS_SYSDIR` if set, otherwise with the one bundled
-with GAMSPy.
+with GAMSPy. The 415-city TSP is only tested with `TSP_FULL=1`, since it is
+slow and too big for the demo license used in CI.
 
 Reference values come from `tools/extract_reference.py --rerun <path to book
 checkout>`. It takes the objective from the solver output saved in the
 original notebooks (`"how": "extracted"`); for notebooks saved without
 output it runs the PuLP version once (`"how": "rerun"`, needs
 `pip install -r tools/requirements.txt`). Entries with `"how": "manual"` were
-added by hand. Model names use underscores where the upstream files use
+added by hand. The 15-city TSP reference (`"how": "held-karp"`) is computed
+exactly by `tools/tsp_cities.py 15 --held-karp`. Model names use underscores where the upstream files use
 hyphens.
 
 ## License

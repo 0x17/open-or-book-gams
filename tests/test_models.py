@@ -33,23 +33,24 @@ def approx(value):
 
 
 @functools.cache
-def solve_gms(name: str) -> tuple[int, float]:
+def solve_gms(name: str, *args: str) -> tuple[int, float]:
     gams = Path(os.environ.get("GAMS_SYSDIR", gamspy_base.directory)) / "gams"
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([str(gams), str(ROOT / "models" / name / f"{name}.gms"),
-                        "lo=0", "o=model.lst", "gdx=model.gdx"], cwd=tmp, check=True)
-        status = re.search(r"\*\*\*\* MODEL STATUS\s+(\d+)", (Path(tmp) / "model.lst").read_text())
+                        "lo=0", "o=model.lst", "gdx=model.gdx", *args], cwd=tmp, check=True)
+        # models that solve repeatedly (tsp) report one status per solve; take the last
+        status = re.findall(r"\*\*\*\* MODEL STATUS\s+(\d+)", (Path(tmp) / "model.lst").read_text())[-1]
         results = gp.Container(load_from=str(Path(tmp) / "model.gdx"))
         z = results["z"].toValue()
-    return int(status.group(1)), z
+    return int(status), z
 
 
 @functools.cache
-def solve_py(name: str) -> tuple[gp.ModelStatus, float]:
+def solve_py(name: str, **kwargs) -> tuple[gp.ModelStatus, float]:
     spec = importlib.util.spec_from_file_location(name, ROOT / "models" / name / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    model = module.main()
+    model = module.main(**kwargs)
     return model.status, model.objective_value
 
 
@@ -70,3 +71,11 @@ def test_py(name):
 @pytest.mark.parametrize("name", MODELS)
 def test_gms_and_py_agree(name):
     assert solve_gms(name)[1] == approx(solve_py(name)[1])
+
+
+@pytest.mark.skipif(not os.environ.get("TSP_FULL"), reason="415-city TSP is slow and too big for the demo license; set TSP_FULL=1")
+@pytest.mark.parametrize("solve", ["gms", "py"])
+def test_tsp_full(solve):
+    status, z = solve_gms("tsp", "--n=415") if solve == "gms" else solve_py("tsp", n=415)
+    assert status in (GOOD_GMS_STATUS if solve == "gms" else GOOD_PY_STATUS)
+    assert z == approx(REFERENCE["tsp_415"]["objective"])

@@ -170,6 +170,22 @@
     "upstream_commit": "ed86934",
     "pulp": "2.9.0"
   },
+  "tsp": {
+    "objective": 409.8806349200555,
+    "how": "held-karp",
+    "sources": [
+      "tools/tsp_cities.py 15 --held-karp"
+    ]
+  },
+  "tsp_415": {
+    "objective": 1528.83,
+    "how": "manual",
+    "sources": [
+      "instructive-code/TSP-Compare Algorithms.ipynb"
+    ],
+    "upstream_commit": "ed86934",
+    "note": "printed as %g, so only 6 significant digits"
+  },
   "work_scheduling": {
     "objective": 8.0,
     "how": "extracted",
