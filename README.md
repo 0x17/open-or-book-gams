@@ -15,7 +15,11 @@ tested against the objective values of the original notebooks.
 
 | Model | Book chapter | Type | Original notebooks |
 |---|---|---|---|
+| [absolute_value](models/absolute_value) | 2 Modeling: modeling tricks | LP | `absolute_value_gurobi.ipynb`, `absolute_value_pulp.ipynb` |
 | [diet_problem](models/diet_problem) | 2 Modeling: futuristic diet | MIP | `diet_problem_gurobi.ipynb`, `diet_problem_pulp.ipynb` |
+| [knapsack](models/knapsack) | 11 IP formulations: knapsack problem | MIP | `knapsack_gurobi.ipynb`, `knapsack_pulp.ipynb` |
+| [min_coins](models/min_coins) | 11 IP formulations: knapsack problem | MIP | `min_coins_gurobi.ipynb`, `min_coins_pulp.ipynb` |
+| [production_planning](models/production_planning) | 2 Modeling: examples | LP | `production_planning_gurobi.ipynb`, `production_planning_pulp.ipynb` |
 
 Original notebooks are in
 [`optimization-examples/`](https://github.com/open-optimization/open-optimization-or-book/tree/master/Intro-Math-Programming/baseText/optimization/optimization-examples)
